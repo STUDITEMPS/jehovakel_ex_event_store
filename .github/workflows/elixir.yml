@@ -64,7 +64,7 @@ jobs:
           restore-keys: ${{ runner.os }}-elixir-${{ matrix.elixir }}-otp-${{ matrix.otp }}-mix-
 
       - name: Install dependencies
-        run: mix do deps.get, deps.compile
+        run: mix do deps.get + deps.compile
 
       - name: Run static analysis
         if: matrix.lint
