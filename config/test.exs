@@ -33,3 +33,6 @@ config :jehovakel_ex_event_store,
 
 # TODO: set level :error, which breaks lib/event_store/event_store_listener_test.exs
 config :logger, level: :error
+
+# Spans synchron verarbeiten, damit Tests sie per `:otel_simple_processor.set_exporter/2` empfangen können.
+config :opentelemetry, span_processor: :simple, traces_exporter: :none

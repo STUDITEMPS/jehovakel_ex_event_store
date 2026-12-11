@@ -22,6 +22,11 @@ defmodule Shared.EventStore do
                          IO.warn(":repo option required if you want to wrap append_event in a transaction.")
                      end)
       @use_shared_connection Keyword.get(opts, :use_shared_connection, true)
+      @tracing Keyword.get(opts, :tracing, false)
+
+      @doc "Ob Append und Listener getracet werden, siehe `Shared.EventStoreTracing`."
+      @spec tracing?() :: boolean()
+      def tracing?, do: Shared.EventStoreTracing.konfiguriert?(@otp_app, __MODULE__, @tracing)
 
       @spec append_event(list(struct()) | struct(), keyword | map) ::
               {:ok, list(EventStore.EventData.t())}
@@ -41,6 +46,7 @@ defmodule Shared.EventStore do
       @spec append_event(String.t(), list(struct()) | struct(), keyword | map) ::
               {:ok, list(EventStore.EventData.t())}
       def append_event(stream_uuid, domain_events, metadata) do
+        metadata = if tracing?(), do: Shared.EventStoreTracing.trace_kontext_hinzufuegen(metadata), else: metadata
         persisted_events = EventStoreEvent.wrap_for_persistence(domain_events, metadata)
 
         case @event_store_backend.append_to_stream(stream_uuid, :any_version, persisted_events,
