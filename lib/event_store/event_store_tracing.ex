@@ -59,6 +59,16 @@ defmodule Shared.EventStoreTracing do
     end
   end
 
+  @doc """
+  Markiert den Listener-Span, wenn nur der Fallback-`handle` des Listeners gegriffen hat. Listener abonnieren alle
+  Streams, daher entsteht für jedes Event in jedem Listener ein Span; so lassen sich die leeren herausfiltern.
+  """
+  @spec als_unbehandelt_markieren() :: :ok
+  def als_unbehandelt_markieren do
+    Tracer.set_attribute(:"eventstore.listener.unbehandelt", true)
+    :ok
+  end
+
   defp listener_span(listener_state, event, fun) do
     token = OpenTelemetry.Ctx.attach(OpenTelemetry.Ctx.new())
 

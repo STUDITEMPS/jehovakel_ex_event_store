@@ -38,5 +38,7 @@ Ist Tracing aktiv,
   (`process <Listener>`, Kind `consumer`). Der Span verlinkt auf den Kontext aus den Metadaten (Span-Link statt
   Eltern-Span, nach den OpenTelemetry-Messaging-Konventionen). Jeder Retry ist ein eigener Span; bei Fehlern wird nur
   der Fehlertyp (`error.type`) gesetzt, nicht die Fehlermeldung.
+- Listener abonnieren alle Streams, daher entsteht für jedes Event in jedem Listener ein Span. Greift nur der
+  Fallback-`handle`, trägt der Span `eventstore.listener.unbehandelt: true` und lässt sich so herausfiltern.
 
 Die Library hängt nur von `opentelemetry_api` ab; ohne konfiguriertes SDK passiert nichts.

@@ -212,7 +212,7 @@ defmodule Shared.EventStoreListener do
     # pattern match on the events they want to handle.
     quote generated: true do
       def handle(event, metadata, state), do: handle(event, metadata)
-      def handle(event, metadata), do: :ok
+      def handle(event, metadata), do: Shared.EventStoreTracing.als_unbehandelt_markieren()
     end
   end
 

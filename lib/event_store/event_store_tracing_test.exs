@@ -121,6 +121,14 @@ defmodule Shared.EventStoreTracingTest do
              } = attributes = :otel_attributes.map(span(listener_span, :attributes))
 
       assert is_binary(attributes[:"messaging.message.id"])
+      refute Map.has_key?(attributes, :"eventstore.listener.unbehandelt")
+    end
+
+    test "markiert den Span, wenn der Listener kein passendes handle hat" do
+      append_event(@event, %{fuer_andere_listener: true})
+
+      assert_receive {:span, span(name: "process Shared.EventStoreTracingTest.TracingListener") = listener_span}, 1_000
+      assert %{"eventstore.listener.unbehandelt": true} = :otel_attributes.map(span(listener_span, :attributes))
     end
 
     test "verarbeitet Events ohne Trace-Kontext in einem eigenen Trace ohne Link" do
