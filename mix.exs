@@ -4,7 +4,7 @@ defmodule Shared.MixProject do
   def project do
     [
       app: :jehovakel_ex_event_store,
-      version: "4.0.0",
+      version: "4.1.0",
       elixir: "~> 1.18",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -46,6 +46,9 @@ defmodule Shared.MixProject do
       {:ecto, "~> 3.0", optional: true},
       {:ecto_sql, "~> 3.0", optional: true},
       {:timex, "~> 3.7", optional: true},
+      # Trace-Kontext durch den EventStore und Spans pro Listener-Event (opt-in, siehe Shared.EventStoreTracing)
+      {:opentelemetry_api, "~> 1.4"},
+      {:opentelemetry, "~> 1.5", only: :test},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false, optional: true},
       {:mix_test_watch, "~> 1.4", only: [:dev, :test], runtime: false, optional: true},
       {:styler, "~> 1.12", only: [:dev, :test], runtime: false, optional: true}

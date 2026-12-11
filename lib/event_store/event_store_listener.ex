@@ -234,7 +234,10 @@ defmodule Shared.EventStoreListener do
 
   defp handle_event(%RecordedEvent{} = event, %{handler_module: handler_module} = state, %ErrorContext{} = error_context) do
     {domain_event, metadata} = Shared.EventStoreEvent.unwrap(event)
-    handler_module.handle(domain_event, metadata, state)
+
+    Shared.EventStoreTracing.mit_listener_span(state, event, fn ->
+      handler_module.handle(domain_event, metadata, state)
+    end)
   rescue
     error -> handle_error({:error, error}, __STACKTRACE__, event, state, error_context)
   catch
